@@ -1,7 +1,9 @@
 package me.kartikarora.adaptivelayoutsdemo.details
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
@@ -36,24 +38,24 @@ fun DetailsScreen(
     val place = SampleData.places.find { it.id == placeId }
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(rememberTopAppBarState())
 
-    Scaffold(
-        modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
-        topBar = {
-            LargeTopAppBar(
-                title = { Text(text = place?.name ?: "") },
-                navigationIcon = {
-                    IconButton(onClick = onBackClick) {
-                        Icon(
-                            Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = stringResource(R.string.back)
-                        )
-                    }
-                },
-                scrollBehavior = scrollBehavior
-            )
-        }
-    ) { innerPadding ->
-        if (place != null) {
+    if (place != null) {
+        Scaffold(
+            modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+            topBar = {
+                LargeTopAppBar(
+                    title = { Text(text = place?.name ?: "") },
+                    navigationIcon = {
+                        IconButton(onClick = onBackClick) {
+                            Icon(
+                                Icons.AutoMirrored.Filled.ArrowBack,
+                                contentDescription = stringResource(R.string.back)
+                            )
+                        }
+                    },
+                    scrollBehavior = scrollBehavior
+                )
+            }
+        ) { innerPadding ->
             LazyColumn(
                 modifier = Modifier.padding(horizontal = 16.dp),
                 contentPadding = innerPadding,
@@ -64,11 +66,6 @@ fun DetailsScreen(
                 item { UvIndexDetails(uvIndex = place.uvIndex) }
                 item { HumidityDetails(humidity = place.humidity) }
             }
-        } else {
-            Text(
-                modifier = Modifier.padding(innerPadding),
-                text = stringResource(R.string.place_not_found)
-            )
         }
     }
 }
