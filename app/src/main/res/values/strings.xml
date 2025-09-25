@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">AdaptiveLayoutsDemo</string>
+    <string name="temperature">Temperature</string>
+    <string name="current">Current</string>
+    <string name="high">High</string>
+    <string name="low">Low</string>
+    <string name="wind">Wind</string>
+    <string name="current_speed">Current Speed</string>
+    <string name="hourly_speed">Hourly Speed</string>
+    <string name="uv_index">UV Index</string>
+    <string name="range">Range</string>
+    <string name="humidity">Humidity</string>
+    <string name="back">Back</string>
+    <string name="place_not_found">Place not found</string>
+    <string name="details_screen_for">Details Screen for %1$s</string>
+    <string name="temperature_today">Temperature Today</string>
+    <string name="wind_speed_format">%1$d km/h</string>
+    <string name="uv_index_range_format">%1$d - %2$d</string>
+    <string name="humidity_format">%1$d%%</string>
+</resources>
